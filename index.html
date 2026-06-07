@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IIB Manager - Sauvegarder vos vidéos et fichiers">
+    <meta name="keywords" content="téléchargement, youtube, downloader, video, tiktok">
+    <meta name="author" content="IRNAM MOHAMED">
+    <title>IIB Manager - Logiciel de sauvegarde professionnel</title>
+    <link rel="icon" type="image/png" href="image/Logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #1a1a3e 50%, #24243e 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .header {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 0;
+            background: rgba(15,12,41,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00d4ff, #7b2cbf);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            color: #00d4ff;
+        }
+
+        .lang-selector {
+            display: flex;
+            gap: 8px;
+            margin-left: 20px;
+        }
+
+        .lang-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background: #00d4ff;
+            color: #1a1a3e;
+            border-color: #00d4ff;
+        }
+
+        .btn-outline {
+            border: 2px solid #00d4ff;
+            background: transparent;
+            padding: 8px 20px;
+            border-radius: 30px;
+            color: #00d4ff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: #00d4ff;
+            color: #1a1a3e;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff, #7b2cbf);
+            border: none;
+            padding: 14px 36px;
+            border-radius: 40px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,212,255,0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 14px 36px;
+            border-radius: 40px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .hero {
+            padding: 80px 0;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            background: rgba(0,212,255,0.15);
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            color: #00d4ff;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #fff, #00d4ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.8;
+            margin-bottom: 32px;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .hero-features span {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-features i {
+            color: #00d4ff;
+            font-size: 18px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(123,44,191,0.1));
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+        }
+
+        .features {
+            padding: 80px 0;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-title p {
+            opacity: 0.7;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 24px;
+            padding: 32px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(0,212,255,0.3);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00d4ff, #7b2cbf);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        .sites-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .site-badge {
+            background: rgba(255,255,255,0.08);
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .site-badge i {
+            color: #00d4ff;
+        }
+
+        .site-badge:hover {
+            background: rgba(0,212,255,0.2);
+            transform: scale(1.05);
+        }
+
+        .pricing {
+            padding: 80px 0;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 28px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid #00d4ff;
+            background: rgba(0,212,255,0.05);
+        }
+
+        .popular-badge {
+            background: #00d4ff;
+            color: #1a1a3e;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .price {
+            font-size: 44px;
+            font-weight: 800;
+            margin: 24px 0;
+        }
+
+        .price small {
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.6;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 32px 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pricing-features i {
+            color: #00d4ff;
+            width: 20px;
+        }
+
+        .pricing-features .fa-times {
+            color: #666;
+        }
+
+        .pricing-card .btn-primary {
+            width: 100%;
+            padding: 14px;
+        }
+
+        .testimonials {
+            padding: 80px 0;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-author i {
+            font-size: 40px;
+            color: #00d4ff;
+        }
+
+        .faq {
+            padding: 80px 0;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .faq-answer {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 24px 20px 24px;
+            max-height: 200px;
+        }
+
+        .cta {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(123,44,191,0.1));
+        }
+
+        .footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .footer p {
+            opacity: 0.5;
+            font-size: 13px;
+        }
+
+        .trust-badge {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            opacity: 0.6;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #1a1a3e;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 450px;
+            border: 1px solid #00d4ff;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .modal-content button {
+            background: linear-gradient(135deg, #00d4ff, #7b2cbf);
+            border: none;
+            padding: 12px;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .close {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .close:hover { color: white; }
+
+        @media (max-width: 900px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-features {
+                align-items: center;
+            }
+            .btn-group {
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-cloud-download-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>IIB Manager</h1>
+                    <p>Internet Backup Manager</p>
+                </div>
+            </div>
+            <div class="nav">
+                <a href="#features" data-key="nav_features">Fonctionnalités</a>
+                <a href="#pricing" data-key="nav_pricing">Tarifs</a>
+                <a href="#faq" data-key="nav_faq">FAQ</a>
+                <button class="btn-outline" onclick="openModal('modal-individuelle')" data-key="btn_buy">Acheter</button>
+                <div class="lang-selector">
+                    <button class="lang-btn" onclick="changerLangue('fr')">FR</button>
+                    <button class="lang-btn" onclick="changerLangue('en')">EN</button>
+                    <button class="lang-btn" onclick="changerLangue('ar')">AR</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div>
+                <div class="hero-badge" data-key="hero_badge">
+                    <i class="fas fa-code"></i> Développé par IRNAM MOHAMED
+                </div>
+                <h1 data-key="hero_title">Sauvegardez vos vidéos et fichiers localement</h1>
+                <p data-key="hero_desc">Un outil professionnel pour archiver vos contenus internet. Simple, efficace et transparent.</p>
+                <div class="hero-features">
+                    <span><i class="fas fa-check-circle"></i> <span data-key="feature1">Téléchargement vidéos (YouTube, TikTok, etc.)</span></span>
+                    <span><i class="fas fa-check-circle"></i> <span data-key="feature2">Téléchargement fichiers (PDF, ZIP, images, etc.)</span></span>
+                    <span><i class="fas fa-check-circle"></i> <span data-key="feature3">Gestionnaire de téléchargements avec pause/reprise</span></span>
+                    <span><i class="fas fa-check-circle"></i> <span data-key="feature4">Extension navigateur (capture automatique)</span></span>
+                    <span><i class="fas fa-check-circle"></i> <span data-key="feature5">Mises à jour gratuites à vie</span></span>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-primary" onclick="openModal('modal-individuelle')">
+                        <i class="fas fa-shopping-cart"></i> <span data-key="btn_buy_now">Acheter - 29,90€</span>
+                    </button>
+                    <button class="btn-secondary" onclick="alert('Contactez-nous : irnammohamed.dev@gmail.com')">
+                        <i class="fas fa-download"></i> <span data-key="btn_trial">Essai gratuit 15j</span>
+                    </button>
+                </div>
+                <div class="trust-badge">
+                    <span><i class="fas fa-shield-alt"></i> <span data-key="trust1">Licence à vie</span></span>
+                    <span><i class="fas fa-sync-alt"></i> <span data-key="trust2">Mises à jour incluses</span></span>
+                    <span><i class="fas fa-headset"></i> <span data-key="trust3">Support technique</span></span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://placehold.co/500x400/1a1a3e/00d4ff?text=IIB+Manager+Interface" alt="IIB Manager">
+                <p style="margin-top: 16px; font-size: 12px; opacity: 0.6;" data-key="hero_caption">Interface intuitive - Windows 10/11</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-key="features_title">Fonctionnalités principales</h2>
+                <p data-key="features_subtitle">Ce que fait réellement IIB Manager</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fab fa-youtube"></i></div>
+                    <h3 data-key="card1_title">Téléchargement vidéo</h3>
+                    <p data-key="card1_desc">YouTube, TikTok, Dailymotion, Vimeo, Facebook, Instagram, Twitch. Jusqu'à la meilleure qualité disponible.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3 data-key="card2_title">Téléchargement fichier</h3>
+                    <p data-key="card2_desc">PDF, images, ZIP, documents. Téléchargez tout type de fichier depuis n'importe quelle URL.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-pause-circle"></i></div>
+                    <h3 data-key="card3_title">Pause et reprise</h3>
+                    <p data-key="card3_desc">Interrompez et reprenez vos téléchargements à tout moment. Sauvegarde automatique de la progression.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-history"></i></div>
+                    <h3 data-key="card4_title">Historique complet</h3>
+                    <p data-key="card4_desc">Consultez tous vos téléchargements passés. Ne perdez jamais la trace de vos sauvegardes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chrome"></i></div>
+                    <h3 data-key="card5_title">Extension navigateur</h3>
+                    <p data-key="card5_desc">Capture automatique des URLs depuis votre navigateur. Compatible Chrome, Firefox, Edge.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-folder-open"></i></div>
+                    <h3 data-key="card6_title">Organisation automatique</h3>
+                    <p data-key="card6_desc">Dossiers dédiés pour vidéos et fichiers. Gestionnaire intégré pour vos téléchargements actifs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="supported">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-key="sites_title">Sites et formats supportés</h2>
+                <p data-key="sites_subtitle">Basé sur yt-dlp et requests - Compatibilité évolutive</p>
+            </div>
+            <div class="sites-grid">
+                <div class="site-badge"><i class="fab fa-youtube"></i> YouTube</div>
+                <div class="site-badge"><i class="fab fa-tiktok"></i> TikTok</div>
+                <div class="site-badge"><i class="fab fa-vimeo-v"></i> Vimeo</div>
+                <div class="site-badge"><i class="fab fa-facebook"></i> Facebook</div>
+                <div class="site-badge"><i class="fab fa-instagram"></i> Instagram</div>
+                <div class="site-badge"><i class="fab fa-twitch"></i> Twitch</div>
+                <div class="site-badge"><i class="fab fa-twitter"></i> Twitter/X</div>
+                <div class="site-badge"><i class="fab fa-dailymotion"></i> Dailymotion</div>
+                <div class="site-badge"><i class="fas fa-file-pdf"></i> PDF</div>
+                <div class="site-badge"><i class="fas fa-file-image"></i> Images</div>
+                <div class="site-badge"><i class="fas fa-file-archive"></i> ZIP/RAR/7Z</div>
+            </div>
+            <p style="text-align: center; margin-top: 32px; font-size: 13px; opacity: 0.6;" data-key="sites_note">* La compatibilité dépend des sites tiers. Des mises à jour régulières maintiennent le support.</p>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-key="pricing_title">Licence à vie - Paiement unique</h2>
+                <p data-key="pricing_subtitle">Prix honnête pour un logiciel qui fonctionne</p>
+            </div>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3 data-key="trial_name">Essai gratuit</h3>
+                    <div class="price">0€</div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> <span data-key="trial_feat1">15 jours d'essai complet</span></li>
+                        <li><i class="fas fa-check"></i> <span data-key="trial_feat2">Toutes fonctionnalités incluses</span></li>
+                        <li><i class="fas fa-check"></i> <span data-key="trial_feat3">Support par email</span></li>
+                        <li><i class="fas fa-times"></i> <span data-key="trial_feat4">Mises à jour gratuites</span></li>
+                        <li><i class="fa-regular fa-star"></i> <span data-key="trial_feat5">Licence individuelle</span></li>
+                    </ul>
+                    <button class="btn-secondary" onclick="alert('Contact : irnammohamed.dev@gmail.com')">
+                        <i class="fas fa-envelope"></i> <span data-key="trial_btn">Demander l'essai</span>
+                    </button>
+                </div>
+
+                <div class="pricing-card popular">
+                    <div class="popular-badge">⭐ <span data-key="popular_badge">Recommandé</span></div>
+                    <h3 data-key="individual_name">Licence Individuelle</h3>
+                    <div class="price">29,90€ <small>TTC</small></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> <span data-key="individual_feat1">Toutes fonctionnalités</span></li>
+                        <li><i class="fas fa-check"></i> <span data-key="individual_feat2">Mises à jour gratuites à vie</span></li>
+                        <li><i class="fas fa-check"></i> <span data-key="individual_feat3">Support technique</span></li>
+                        <li><i class="fas fa-check"></i> <span data-key="individual_feat4">Transfert de licence (3x)</span></li>
+                        <li><i class="fas fa-check"></i> <span data-key="individual_feat5">1 ordinateur</span></li>
+                    </ul>
+                    <button class="btn-primary" onclick="openModal('modal-individuelle')">
+                        <i class="fas fa-shopping-cart"></i> <span data-key="individual_btn">Acheter - 29,90€</span>
+                    </button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3 data-key="family_name">Licence Famille</h3>
+                    <div class="price">49,90€ <small>TTC</small></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> <span data-key="family_feat1">Toutes fonctionnalités</span></li>
+                        <li><i class="fas fa-check"></i> <span data-key="family_feat2">Mises à jour gratuites à vie</span></li>
+                        <li><i class="fas fa-check"></i> <span data-key="family_feat3">Support prioritaire</span></li>
+                        <li><i class="fas fa-check"></i> <span data-key="family_feat4">3 ordinateurs</span></li>
+                        <li><i class="fas fa-check"></i> <span data-key="family_feat5">Transfert de licence inclus</span></li>
+                    </ul>
+                    <button class="btn-primary" onclick="openModal('modal-famille')">
+                        <i class="fas fa-shopping-cart"></i> <span data-key="family_btn">Acheter - 49,90€</span>
+                    </button>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 32px; font-size: 12px; opacity: 0.5;">
+                <i class="fas fa-lock"></i> <span data-key="secure_payment">Paiement sécurisé</span>
+            </p>
+        </div>
+    </section>
+
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-key="faq_title">Questions fréquentes</h2>
+                <p data-key="faq_subtitle">Transparence totale</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question" data-key="faq1_q">Le logiciel est-il vraiment sans abonnement ? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer" data-key="faq1_a">Oui, vous payez une fois et vous utilisez le logiciel à vie. Aucun abonnement caché.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-key="faq2_q">Puis-je télécharger des vidéos YouTube en 4K ? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer" data-key="faq2_a">Cela dépend de ce que YouTube met à disposition. Le logiciel télécharge la meilleure qualité disponible pour la vidéo.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-key="faq3_q">Est-ce légal de télécharger des vidéos ? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer" data-key="faq3_a">IIB Manager est un outil technique. L'utilisateur est seul responsable de l'usage qu'il en fait et du respect des droits d'auteur.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-key="faq4_q">Puis-je transférer ma licence si je change d'ordinateur ? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer" data-key="faq4_a">Oui, vous avez droit à 3 transferts. Contactez le support pour effectuer la procédure.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" data-key="faq5_q">Que se passe-t-il après la période d'essai de 15 jours ? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer" data-key="faq5_a">L'essai vous permet de tester toutes les fonctionnalités. Après 15 jours, vous devez acheter une licence pour continuer à utiliser le logiciel.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2 data-key="cta_title">Prêt à essayer IIB Manager ?</h2>
+            <p data-key="cta_desc">15 jours d'essai gratuit - Aucune obligation d'achat</p>
+            <button class="btn-primary" onclick="alert('Contactez-nous : irnammohamed.dev@gmail.com')">
+                <i class="fas fa-envelope"></i> <span data-key="cta_btn">Contacter pour l'essai</span>
+            </button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p data-key="footer_copyright">© 2026 IRNAM MOHAMED - Tous droits réservés</p>
+            <p style="margin-top: 8px;"><a href="#" style="color: #00d4ff; text-decoration: none;">irnammohamed.dev@gmail.com</a></p>
+        </div>
+    </footer>
+
+    <!-- Popups -->
+    <div id="modal-individuelle" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal-individuelle')">&times;</span>
+            <h3 data-key="modal_individual_title">Demande de licence individuelle (29,90€)</h3>
+            <form action="https://formspree.io/f/xnjwrwlb" method="POST">
+                <input type="text" name="first name" placeholder="Prénom" data-key="modal_firstname" required>
+                <input type="text" name="Last Name" placeholder="Nom" data-key="modal_lastname" required>
+                <input type="email" name="email" placeholder="Email Google" data-key="modal_email" required>
+                <input type="hidden" name="license" value="Individual - 29,90€">
+                <button type="submit" data-key="modal_submit">Envoyer ma demande</button>
+            </form>
+            <p style="font-size: 12px; margin-top: 15px;" data-key="modal_note">On vous enverra un lien de paiement sécurisé Payoneer.</p>
+        </div>
+    </div>
+
+    <div id="modal-famille" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal-famille')">&times;</span>
+            <h3 data-key="modal_family_title">Demande de licence famille (49,90€)</h3>
+            <form action="https://formspree.io/f/mjglzlja" method="POST">
+                <input type="text" name="first name" placeholder="Prénom" data-key="modal_firstname" required>
+                <input type="text" name="Last Name" placeholder="Nom" data-key="modal_lastname" required>
+                <input type="email" name="email" placeholder="Email Google" data-key="modal_email" required>
+                <input type="hidden" name="license" value="Family - 49,90€">
+                <button type="submit" data-key="modal_submit">Envoyer ma demande</button>
+            </form>
+            <p style="font-size: 12px; margin-top: 15px;" data-key="modal_note">On vous enverra un lien de paiement sécurisé Payoneer.</p>
+        </div>
+    </div>
+
+    <script>
+        // Dictionnaire des textes par langue
+        const textes = {
+            fr: {
+                nav_features: "Fonctionnalités", nav_pricing: "Tarifs", nav_faq: "FAQ", btn_buy: "Acheter",
+                hero_badge: "Développé par IRNAM MOHAMED",
+                hero_title: "Sauvegardez vos vidéos et fichiers localement",
+                hero_desc: "Un outil professionnel pour archiver vos contenus internet. Simple, efficace et transparent.",
+                feature1: "Téléchargement vidéos (YouTube, TikTok, etc.)",
+                feature2: "Téléchargement fichiers (PDF, ZIP, images, etc.)",
+                feature3: "Gestionnaire de téléchargements avec pause/reprise",
+                feature4: "Extension navigateur (capture automatique)",
+                feature5: "Mises à jour gratuites à vie",
+                btn_buy_now: "Acheter - 29,90€", btn_trial: "Essai gratuit 15j",
+                trust1: "Licence à vie", trust2: "Mises à jour incluses", trust3: "Support technique",
+                hero_caption: "Interface intuitive - Windows 10/11",
+                features_title: "Fonctionnalités principales", features_subtitle: "Ce que fait réellement IIB Manager",
+                card1_title: "Téléchargement vidéo", card1_desc: "YouTube, TikTok, Dailymotion, Vimeo, Facebook, Instagram, Twitch. Jusqu'à la meilleure qualité disponible.",
+                card2_title: "Téléchargement fichier", card2_desc: "PDF, images, ZIP, documents. Téléchargez tout type de fichier depuis n'importe quelle URL.",
+                card3_title: "Pause et reprise", card3_desc: "Interrompez et reprenez vos téléchargements à tout moment. Sauvegarde automatique de la progression.",
+                card4_title: "Historique complet", card4_desc: "Consultez tous vos téléchargements passés. Ne perdez jamais la trace de vos sauvegardes.",
+                card5_title: "Extension navigateur", card5_desc: "Capture automatique des URLs depuis votre navigateur. Compatible Chrome, Firefox, Edge.",
+                card6_title: "Organisation automatique", card6_desc: "Dossiers dédiés pour vidéos et fichiers. Gestionnaire intégré pour vos téléchargements actifs.",
+                sites_title: "Sites et formats supportés", sites_subtitle: "Basé sur yt-dlp et requests - Compatibilité évolutive",
+                sites_note: "* La compatibilité dépend des sites tiers. Des mises à jour régulières maintiennent le support.",
+                pricing_title: "Licence à vie - Paiement unique", pricing_subtitle: "Prix honnête pour un logiciel qui fonctionne",
+                trial_name: "Essai gratuit", trial_feat1: "15 jours d'essai complet", trial_feat2: "Toutes fonctionnalités incluses", trial_feat3: "Support par email", trial_feat4: "Mises à jour gratuites", trial_feat5: "Licence individuelle", trial_btn: "Demander l'essai",
+                popular_badge: "Recommandé", individual_name: "Licence Individuelle", individual_feat1: "Toutes fonctionnalités", individual_feat2: "Mises à jour gratuites à vie", individual_feat3: "Support technique", individual_feat4: "Transfert de licence (3x)", individual_feat5: "1 ordinateur", individual_btn: "Acheter - 29,90€",
+                family_name: "Licence Famille", family_feat1: "Toutes fonctionnalités", family_feat2: "Mises à jour gratuites à vie", family_feat3: "Support prioritaire", family_feat4: "3 ordinateurs", family_feat5: "Transfert de licence inclus", family_btn: "Acheter - 49,90€",
+                secure_payment: "Paiement sécurisé",
+                faq_title: "Questions fréquentes", faq_subtitle: "Transparence totale",
+                faq1_q: "Le logiciel est-il vraiment sans abonnement ?", faq1_a: "Oui, vous payez une fois et vous utilisez le logiciel à vie. Aucun abonnement caché.",
+                faq2_q: "Puis-je télécharger des vidéos YouTube en 4K ?", faq2_a: "Cela dépend de ce que YouTube met à disposition. Le logiciel télécharge la meilleure qualité disponible pour la vidéo.",
+                faq3_q: "Est-ce légal de télécharger des vidéos ?", faq3_a: "IIB Manager est un outil technique. L'utilisateur est seul responsable de l'usage qu'il en fait et du respect des droits d'auteur.",
+                faq4_q: "Puis-je transférer ma licence si je change d'ordinateur ?", faq4_a: "Oui, vous avez droit à 3 transferts. Contactez le support pour effectuer la procédure.",
+                faq5_q: "Que se passe-t-il après la période d'essai de 15 jours ?", faq5_a: "L'essai vous permet de tester toutes les fonctionnalités. Après 15 jours, vous devez acheter une licence pour continuer à utiliser le logiciel.",
+                cta_title: "Prêt à essayer IIB Manager ?", cta_desc: "15 jours d'essai gratuit - Aucune obligation d'achat", cta_btn: "Contacter pour l'essai",
+                footer_copyright: "© 2026 IRNAM MOHAMED - Tous droits réservés",
+                modal_individual_title: "Demande de licence individuelle (29,90€)", modal_family_title: "Demande de licence famille (49,90€)",
+                modal_firstname: "Prénom", modal_lastname: "Nom", modal_email: "Email Google", modal_submit: "Envoyer ma demande", modal_note: "On vous enverra un lien de paiement sécurisé Payoneer."
+            },
+            en: {
+                nav_features: "Features", nav_pricing: "Pricing", nav_faq: "FAQ", btn_buy: "Buy",
+                hero_badge: "Developed by IRNAM MOHAMED",
+                hero_title: "Backup your videos and files locally",
+                hero_desc: "A professional tool to archive your internet content. Simple, efficient, and transparent.",
+                feature1: "Video download (YouTube, TikTok, etc.)",
+                feature2: "File download (PDF, ZIP, images, etc.)",
+                feature3: "Download manager with pause/resume",
+                feature4: "Browser extension (auto-capture)",
+                feature5: "Free lifetime updates",
+                btn_buy_now: "Buy - €29.90", btn_trial: "Free 15-day trial",
+                trust1: "Lifetime license", trust2: "Updates included", trust3: "Technical support",
+                hero_caption: "Intuitive interface - Windows 10/11",
+                features_title: "Key Features", features_subtitle: "What IIB Manager actually does",
+                card1_title: "Video Download", card1_desc: "YouTube, TikTok, Dailymotion, Vimeo, Facebook, Instagram, Twitch. Up to the best available quality.",
+                card2_title: "File Download", card2_desc: "PDF, images, ZIP, documents. Download any file from any URL.",
+                card3_title: "Pause & Resume", card3_desc: "Interrupt and resume your downloads at any time. Automatic progress saving.",
+                card4_title: "Full History", card4_desc: "View all your past downloads. Never lose track of your backups.",
+                card5_title: "Browser Extension", card5_desc: "Auto-capture URLs from your browser. Compatible with Chrome, Firefox, Edge.",
+                card6_title: "Auto Organization", card6_desc: "Dedicated folders for videos and files. Built-in active download manager.",
+                sites_title: "Supported Sites & Formats", sites_subtitle: "Based on yt-dlp and requests - Evolving compatibility",
+                sites_note: "* Compatibility depends on third-party sites. Regular updates maintain support.",
+                pricing_title: "Lifetime License - One-time payment", pricing_subtitle: "Fair price for software that works",
+                trial_name: "Free Trial", trial_feat1: "15-day full trial", trial_feat2: "All features included", trial_feat3: "Email support", trial_feat4: "Free updates", trial_feat5: "Individual license", trial_btn: "Request trial",
+                popular_badge: "Recommended", individual_name: "Individual License", individual_feat1: "All features", individual_feat2: "Free lifetime updates", individual_feat3: "Technical support", individual_feat4: "License transfer (3x)", individual_feat5: "1 computer", individual_btn: "Buy - €29.90",
+                family_name: "Family License", family_feat1: "All features", family_feat2: "Free lifetime updates", family_feat3: "Priority support", family_feat4: "3 computers", family_feat5: "License transfer included", family_btn: "Buy - €49.90",
+                secure_payment: "Secure payment",
+                faq_title: "Frequently Asked Questions", faq_subtitle: "Full transparency",
+                faq1_q: "Is the software truly subscription-free?", faq1_a: "Yes, pay once and use the software forever. No hidden subscription.",
+                faq2_q: "Can I download YouTube videos in 4K?", faq2_a: "It depends on what YouTube provides. The software downloads the best quality available for the video.",
+                faq3_q: "Is downloading videos legal?", faq3_a: "IIB Manager is a technical tool. The user is solely responsible for how they use it and for respecting copyright.",
+                faq4_q: "Can I transfer my license if I change computers?", faq4_a: "Yes, you have 3 transfers. Contact support to proceed.",
+                faq5_q: "What happens after the 15-day trial period?", faq5_a: "The trial lets you test all features. After 15 days, you need to purchase a license to continue using the software.",
+                cta_title: "Ready to try IIB Manager?", cta_desc: "15-day free trial - No purchase obligation", cta_btn: "Contact for trial",
+                footer_copyright: "© 2026 IRNAM MOHAMED - All rights reserved",
+                modal_individual_title: "Individual License Request (€29.90)", modal_family_title: "Family License Request (€49.90)",
+                modal_firstname: "First name", modal_lastname: "Last name", modal_email: "Google Email", modal_submit: "Send request", modal_note: "We will send you a secure Payoneer payment link."
+            },
+            ar: {
+                nav_features: "الميزات", nav_pricing: "الأسعار", nav_faq: "الأسئلة", btn_buy: "شراء",
+                hero_badge: "تم التطوير بواسطة IRNAM MOHAMED",
+                hero_title: "احفظ مقاطع الفيديو والملفات محلياً",
+                hero_desc: "أداة احترافية لأرشفة محتواك على الإنترنت. بسيطة وفعالة وشفافة.",
+                feature1: "تحميل الفيديوهات (YouTube، TikTok، إلخ)",
+                feature2: "تحميل الملفات (PDF، ZIP، صور، إلخ)",
+                feature3: "مدير تحميل مع إيقاف واستئناف",
+                feature4: "إضافة متصفح (التقاط تلقائي)",
+                feature5: "تحديثات مجانية مدى الحياة",
+                btn_buy_now: "شراء - 29.90€", btn_trial: "تجربة مجانية 15 يوم",
+                trust1: "ترخيص مدى الحياة", trust2: "تحديثات مشمولة", trust3: "دعم فني",
+                hero_caption: "واجهة بديهية - Windows 10/11",
+                features_title: "الميزات الرئيسية", features_subtitle: "ما يفعله IIB Manager فعلياً",
+                card1_title: "تحميل الفيديو", card1_desc: "YouTube، TikTok، Dailymotion، Vimeo، Facebook، Instagram، Twitch. حتى أفضل جودة متاحة.",
+                card2_title: "تحميل الملفات", card2_desc: "PDF، صور، ZIP، مستندات. حمل أي نوع ملف من أي رابط.",
+                card3_title: "إيقاف واستئناف", card3_desc: "أوقف واستأنف تحميلاتك في أي وقت. حفظ تلقائي للتقدم.",
+                card4_title: "سجل كامل", card4_desc: "اطلع على جميع تحميلاتك السابقة. لا تفقد أبداً أثر نسخك الاحتياطية.",
+                card5_title: "إضافة متصفح", card5_desc: "التقاط تلقائي للروابط من متصفحك. متوافق مع Chrome، Firefox، Edge.",
+                card6_title: "تنظيم تلقائي", card6_desc: "مجلدات مخصصة للفيديوهات والملفات. مدير تحميل مدمج.",
+                sites_title: "المواقع والصيغ المدعومة", sites_subtitle: "يعتمد على yt-dlp و requests - توافق متطور",
+                sites_note: "* التوافق يعتمد على المواقع الخارجية. تحديثات منتظمة تحافظ على الدعم.",
+                pricing_title: "ترخيص مدى الحياة - دفع واحد", pricing_subtitle: "سعر عادل لبرنامج يعمل",
+                trial_name: "تجربة مجانية", trial_feat1: "15 يوماً تجربة كاملة", trial_feat2: "جميع الميزات مشمولة", trial_feat3: "دعم بالبريد", trial_feat4: "تحديثات مجانية", trial_feat5: "ترخيص فردي", trial_btn: "طلب تجربة",
+                popular_badge: "موصى به", individual_name: "ترخيص فردي", individual_feat1: "جميع الميزات", individual_feat2: "تحديثات مجانية مدى الحياة", individual_feat3: "دعم فني", individual_feat4: "نقل الترخيص (3 مرات)", individual_feat5: "جهاز واحد", individual_btn: "شراء - 29.90€",
+                family_name: "ترخيص عائلي", family_feat1: "جميع الميزات", family_feat2: "تحديثات مجانية مدى الحياة", family_feat3: "دعم優先", family_feat4: "3 أجهزة", family_feat5: "نقل الترخيص مشمول", family_btn: "شراء - 49.90€",
+                secure_payment: "دفع آمن",
+                faq_title: "الأسئلة الشائعة", faq_subtitle: "شفافية كاملة",
+                faq1_q: "هل البرنامج حقاً بدون اشتراك؟", faq1_a: "نعم، تدفع مرة واحدة وتستخدم البرنامج مدى الحياة. لا يوجد اشتراك مخفي.",
+                faq2_q: "هل يمكنني تحميل فيديوهات YouTube بجودة 4K؟", faq2_a: "يعتمد على ما يوفره YouTube. البرنامج يحمل أفضل جودة متاحة للفيديو.",
+                faq3_q: "هل تحميل الفيديوهات قانوني؟", faq3_a: "IIB Manager أداة تقنية. المستخدم مسؤول وحده عن استخدامه واحترام حقوق النشر.",
+                faq4_q: "هل يمكنني نقل ترخيصي إذا غيرت جهاز الكمبيوتر؟", faq4_a: "نعم، لديك 3 عمليات نقل. اتصل بالدعم للمتابعة.",
+                faq5_q: "ماذا يحدث بعد فترة التجربة 15 يوماً؟", faq5_a: "التجربة تتيح لك اختبار جميع الميزات. بعد 15 يوماً، يجب شراء ترخيص لمواصلة استخدام البرنامج.",
+                cta_title: "هل أنت مستعد لتجربة IIB Manager؟", cta_desc: "15 يوماً تجربة مجانية - بدون التزام بالشراء", cta_btn: "اتصل للتجربة",
+                footer_copyright: "© 2026 IRNAM MOHAMED - جميع الحقوق محفوظة",
+                modal_individual_title: "طلب ترخيص فردي (29.90€)", modal_family_title: "طلب ترخيص عائلي (49.90€)",
+                modal_firstname: "الاسم الأول", modal_lastname: "اسم العائلة", modal_email: "بريد Google", modal_submit: "إرسال الطلب", modal_note: "سنرسل لك رابط دفع Payoneer آمن."
+            }
+        };
+
+        let langueActuelle = 'fr';
+
+        function changerLangue(lang) {
+            langueActuelle = lang;
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (textes[lang][key]) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = textes[lang][key];
+                    } else {
+                        el.innerHTML = textes[lang][key];
+                    }
+                }
+            });
+            document.querySelectorAll('.modal-content input[placeholder]').forEach(input => {
+                const key = input.getAttribute('data-key');
+                if (key && textes[lang][key]) input.placeholder = textes[lang][key];
+            });
+            document.body.style.direction = lang === 'ar' ? 'rtl' : 'ltr';
+            document.body.style.textAlign = lang === 'ar' ? 'right' : 'left';
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if ((lang === 'fr' && btn.innerText === 'FR') || (lang === 'en' && btn.innerText === 'EN') || (lang === 'ar' && btn.innerText === 'AR')) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+                document.querySelectorAll('.faq-item').forEach(other => {
+                    if (other !== item) other.classList.remove('active');
+                });
+            });
+        });
+
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        window.onclick = function(event) {
+            if (event.target.classList && event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        changerLangue('fr');
+    </script>
+</body>
+</html>
